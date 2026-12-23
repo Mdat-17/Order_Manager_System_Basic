@@ -8,6 +8,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Version;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -35,6 +36,12 @@ public class CustomerOrder {
     @Size(min=2, max=50)
     @Column(length=50)
     private String customerName;
+
+    @Email(message = "Email không đúng định dạng")
+    @NotBlank(message = "Email không được để trống")
+    @Size(max = 255)
+    @Column(length = 255)
+    private String email;
 
     @NotBlank(message = "Tên sản phẩm phải từ 2 kí tự")
     @Size(min=2, max=100)

@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.example.order_manager_system.service.EmailService;
 import com.example.order_manager_system.service.OrderService;
 
 import jakarta.validation.Valid;
@@ -22,6 +23,7 @@ import com.example.order_manager_system.exception.OrderNotFoundException;
 @RequestMapping("/orders")
 public class OrderWebController {
      private final OrderService orderService;
+     private final EmailService emailService;
 
     @GetMapping
     public String getAllOrder(
@@ -69,6 +71,17 @@ public class OrderWebController {
     public String addOrder(
         @Valid @ModelAttribute CustomerOrder order){
         orderService.addOrder(order);
+        emailService.sendEmail(
+            order.getEmail(), //lấy email
+        "Xác nhận đơn hàng thành công",
+        
+        "Xin chào " + order.getCustomerName() + ",\n\n" +
+        "Bạn đã tạo đơn hàng thành công!\n" +
+        "Sản phẩm: " + order.getProductName() + "\n" +
+        "Số tiền: " + order.getAmount() + "\n" +
+        "Phương thức thanh toán: " + order.getPaymentMethod() + "\n\n" +
+        "Cảm ơn bạn đã mua hàng!"
+        );
         return "redirect:/orders";
     }
 

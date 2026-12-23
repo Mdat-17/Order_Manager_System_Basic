@@ -17,17 +17,22 @@
     <div class="dashboard">
 
         <!-- Tiêu đề -->
-        <div class="dashboard-header">
+       <div class="dashboard-header">
             <div>
                 <h1>Quản lý đơn hàng</h1>
                 <p>Theo dõi và quản lý các đơn hàng của bạn</p>
             </div>
 
-            <a th:href="@{/orders/add}" class="btn-add">
-                <span>＋</span> Thêm đơn hàng
-            </a>
-        </div>
+            <div style="display: flex; gap: 12px;">
+                <a th:href="@{/users/feedback}" class="btn-add">
+                    ✉ Gửi email
+                </a>
 
+                <a th:href="@{/orders/add}" class="btn-add">
+                    <span>＋</span> Thêm đơn hàng
+                </a>
+            </div>
+        </div>
         <!-- Bảng đơn hàng -->
         <div class="table-card">
 
@@ -50,6 +55,7 @@
                         <tr>
                             <th>Mã đơn</th>
                             <th>Khách hàng</th>
+                            <th>Email</th>
                             <th>Sản phẩm</th>
                             <th>Số tiền</th>
                             <th>Thanh toán</th>
@@ -72,6 +78,10 @@
                                     </div>
                                     <span class="customer-name" th:text="${order.customerName}">Khách hàng</span>
                                 </div>
+                            </td>
+
+                            <td>
+                                <span th:text="${order.email}">email@example.com</span>
                             </td>
 
                             <td>
@@ -106,7 +116,7 @@
 
                                     <form th:action="@{/orders/delete/{id}(id=${order.id})}"
                                           method="post"
-                                          onsubmit="return confirm('Bạn có chắc muốn xóa đơn hàng này?');">
+                                        >
                                         <button type="submit" class="btn-action btn-delete">Xóa</button>
                                     </form>
                                 </div>

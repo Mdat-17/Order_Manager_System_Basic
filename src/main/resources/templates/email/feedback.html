@@ -1,38 +1,43 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
     layout:decorate="~{layouts/layout}">
+<head>
+    <th:block layout:fragment="styles">
+        <link rel="stylesheet" th:href="@{/css/feedback.css}">
+    </th:block>
+</head>
 
 <body>
-    <main layout:fragment="content">
-        <h2>Feed back</h2>
-        <form th:action="@{/users/feedback}" method="post">
-            <div>
-                <label>Tên khách hàng</label>
-                <input type="text" name="name" required>
+    <main layout:fragment="content" class="page-content">
+        <form th:action="@{/users/feedback}" method="post" class="order-form">
+            <h2 class="form-title">Feed back</h2>
+
+            <div class="form-group">
+                <label for="fbName">Tên khách hàng</label>
+                <input id="fbName" type="text" name="name" placeholder="Nhập họ và tên" required>
             </div>
 
-            <div>
-                <label>Email</label>
-                <input type="text" name="email" required>
+            <div class="form-group">
+                <label for="fbEmail">Email</label>
+                <input id="fbEmail" type="text" name="email" placeholder="name@example.com" required>
             </div>
 
-            <div>
-                <label>Subject</label>
-                <input type="text" name="subject" required>
+            <div class="form-group">
+                <label for="fbSubject">Subject</label>
+                <input id="fbSubject" type="text" name="subject" placeholder="Chủ đề phản hồi" required>
             </div>
 
-             <div>
-                <label>Feed back</label>
-                <input type="text" name="feedback" required>
+            <div class="form-group">
+                <label for="fbContent">Feed back</label>
+                <input id="fbContent" type="text" name="feedback" placeholder="Nội dung chi tiết..." required>
             </div>
 
-            <button type="submit">Gửi</button>
-
-            <a th:href="@{/orders}">Quay lại</a>
-
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Gửi</button>
+                <a th:href="@{/orders}" class="btn-back">Quay lại</a>
+            </div>
         </form>
     </main>
-
 </body>
 
 </html>

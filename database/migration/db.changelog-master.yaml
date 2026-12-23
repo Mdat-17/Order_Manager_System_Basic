@@ -10,3 +10,7 @@ databaseChangeLog:
     - include:
         file: changes/003-set-version-default.yaml
         relativeToChangelogFile: true
+
+    - include:
+        file: changes/004-add-email-customer-order.yaml
+        relativeToChangelogFile: true

@@ -825,3 +825,7 @@
         grid-template-columns: 1fr;
     }
 }
+
+.order-form {
+    max-width: 520px;
+}

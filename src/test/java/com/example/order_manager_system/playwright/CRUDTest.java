@@ -17,7 +17,9 @@ public class CRUDTest {
     Playwright playwright;
     Browser browser;
     Page page;
-    String baseUrl = "http://localhost:8080";
+    private static String baseUrl = "http://localhost:8080";
+    private static String baseName = "Customer Test";
+    private static String baseEmail= "customertest@gmail.com";
     
     @BeforeMethod
     public void setup(){
@@ -41,7 +43,8 @@ public class CRUDTest {
         page.navigate(baseUrl + "/orders/add");//truy cập web
 
         //Nhập KH
-        page.getByLabel("Khách hàng").fill("Customer Test");
+        page.getByLabel("Khách hàng").fill(baseName);
+        page.getByLabel("Email").fill(baseEmail);
         page.getByLabel("Sản phẩm").fill("MacBook");
         page.getByLabel("Số tiền").fill("25000000");
         page.getByLabel("Phương thức thanh toán").selectOption("Card"); //chọn theo value
@@ -53,7 +56,7 @@ public class CRUDTest {
 
         System.out.println("Đã tạo đơn hàng!");
         PlaywrightAssertions.assertThat(
-            page.getByText("Customer Test", new Page.GetByTextOptions().setExact(true))
+            page.getByText(baseName, new Page.GetByTextOptions().setExact(true))
         ).isVisible();
     }
 
@@ -62,15 +65,16 @@ public class CRUDTest {
         //nút cập nhật của order đó
         Locator row = page.getByRole(
             AriaRole.ROW,
-            new Page.GetByRoleOptions().setName("Customer Test")
+            new Page.GetByRoleOptions().setName(baseName)
         );
 
         row.getByRole(
             AriaRole.LINK,
-            new Locator.GetByRoleOptions().setName("Cập nhật")
+            new Locator.GetByRoleOptions().setName("Sửa")
         ).click();
 
-        page.locator("#customerName").fill("Customer Test"); //dùng CSS
+        page.locator("#customerName").fill(baseName); //dùng CSS
+        page.getByLabel("Email").fill(baseEmail);
         page.getByLabel("Sản phẩm").fill("MacBook");
         page.getByLabel("Số tiền").fill("35000000");
         page.getByLabel("Phương thức thanh toán").selectOption("Cash");
@@ -82,7 +86,7 @@ public class CRUDTest {
 
         System.out.println("Đã sửa đơn hàng!");
         PlaywrightAssertions.assertThat(
-            page.getByText("Customer Test", new Page.GetByTextOptions().setExact(true))
+            page.getByText(baseName, new Page.GetByTextOptions().setExact(true))
         ).isVisible();
     }
 
@@ -91,7 +95,7 @@ public class CRUDTest {
 
         Locator row = page.getByRole(
             AriaRole.ROW,
-            new Page.GetByRoleOptions().setName("Customer Test")
+            new Page.GetByRoleOptions().setName(baseName)
         );
 
         row.getByRole(
@@ -101,7 +105,7 @@ public class CRUDTest {
 
         System.out.println("Đã mở chi tiết đơn hàng!");
         PlaywrightAssertions.assertThat(
-            page.getByText("Customer Test", new Page.GetByTextOptions().setExact(true))
+            page.getByText(baseName, new Page.GetByTextOptions().setExact(true))
         ).isVisible();
     }
 
@@ -110,7 +114,7 @@ public class CRUDTest {
 
         Locator row = page.getByRole(
             AriaRole.ROW,
-            new Page.GetByRoleOptions().setName("Customer Test")
+            new Page.GetByRoleOptions().setName(baseName)
         );
 
         row.getByRole(
@@ -120,7 +124,7 @@ public class CRUDTest {
 
         System.out.println("Đã xóa đơn hàng!");
         PlaywrightAssertions.assertThat(
-            page.getByText("Customer Test", new Page.GetByTextOptions().setExact(true))
+            page.getByText(baseName, new Page.GetByTextOptions().setExact(true))
         ).isHidden();//không hiển thị
     }
 

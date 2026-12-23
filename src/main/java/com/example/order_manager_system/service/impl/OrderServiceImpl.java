@@ -36,6 +36,7 @@ public class OrderServiceImpl implements OrderService{
     public CustomerOrder addOrder(CustomerOrder order){ //order này là object và controller gửi xuống
         CustomerOrder savedOrder = CustomerOrder.builder()
             .customerName(order.getCustomerName()) //lấy Name từ order ra
+            .email(order.getEmail())
             .productName(order.getProductName())
             .amount(order.getAmount())
             .paymentMethod(order.getPaymentMethod())
@@ -82,6 +83,7 @@ public class OrderServiceImpl implements OrderService{
             if(checkIdOrder.isPresent()){
                 CustomerOrder edited = checkIdOrder.get(); //lấy đơn hàng hiện tại ra
                     edited.setCustomerName(editOrder.getCustomerName()); //lấy Name từ order ra
+                    edited.setEmail(editOrder.getEmail());
                     edited.setProductName(editOrder.getProductName());
                     edited.setAmount(editOrder.getAmount());
                     edited.setPaymentMethod(editOrder.getPaymentMethod());
