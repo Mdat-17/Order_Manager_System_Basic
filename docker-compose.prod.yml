@@ -12,5 +12,15 @@ services:
     volumes:
       - postgres_prod_data:/var/lib/postgresql/data
 
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"] #docker chạy định kỳ ktra postgre có connect kh
+      interval: 10s #ktra mỗi 10s
+      timeout: 5s #tgian chờ
+      retries: 5 #số lần thử
+    deploy:
+      resources:
+        limits:
+          memory: 1g #giới hạn RAM postgre dc dùng 
+
 volumes:
   postgres_prod_data:
