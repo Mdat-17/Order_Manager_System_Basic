@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-set-version-default
+      author: minhdat
+      changes:
+        - addDefaultValue:
+            tableName: customer_order
+            columnName: version
+            defaultValueNumeric: 0
+        - update:
+            tableName: customer_order
+            columns:
+              - column:
+                  name: version
+                  valueNumeric: 0
+            where: version IS NULL

@@ -1,0 +1,12 @@
+databaseChangeLog:
+    - include:
+        file: changes/001-create-customer-order.yaml
+        relativeToChangelogFile: true
+
+    - include:
+        file: changes/002-create-customer-shipment.yaml
+        relativeToChangelogFile: true
+ 
+    - include:
+        file: changes/003-set-version-default.yaml
+        relativeToChangelogFile: true

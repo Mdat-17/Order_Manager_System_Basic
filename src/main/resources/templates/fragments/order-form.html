@@ -1,0 +1,45 @@
+<form th:fragment="orderForm(order, action, submitText)"
+    th:object="${order}"
+    th:action="${action}"
+    method="post"
+    class="order-form">
+
+    <h2 class="form-title">Thông tin đơn hàng</h2>
+
+    <div class="form-group">
+        <label for="customerName">Khách hàng</label>
+        <input id="customerName" type="text" 
+                th:field="*{customerName}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="productName">Sản phẩm</label>
+        <input id="productName" type="text" th:field="*{productName}" required>
+    </div>
+
+    <div class="form-group">
+        <label for="amount">Số tiền</label>
+        <input id="amount" type="number" th:field="*{amount}" min="0" required>
+    </div>
+
+    <div class="form-group">
+        <label for="paymentMethod">Phương thức thanh toán</label>
+        <select id="paymentMethod" 
+                th:field="*{paymentMethod}" 
+                required>
+            <option value="Cash">Tiền mặt</option>
+            <option value="Card">Thẻ</option>
+            <option value="Bank">Ngân hàng</option>
+            <option value="Momo">Ví điện tử</option>
+        </select>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" th:text="${submitText}"
+        class="btn-submit"></button>
+
+        <a th:href="@{/orders}" class="btn-back">Quay lại</a>
+    </div>
+    
+
+</form>

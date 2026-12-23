@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layouts/layout}">
+<body>
+    <main layout:fragment="content">
+        <h2>Sửa đơn hàng</h2>
+        <div th:replace="~{fragments/order-form :: orderForm(
+            ${order},
+            ${urlEdit},
+            'Cập nhật'
+        )}">
+        </div>
+    </main>
+    
+</body>
+</html>

@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-customer-order
+      author: minhdat
+      changes:
+        - createTable:
+            tableName: customer_order
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: version
+                  type: INT
+              - column:
+                  name: customer_name
+                  type: VARCHAR(100)
+              - column:
+                  name: product_name
+                  type: VARCHAR(100)
+              - column:
+                  name: amount
+                  type: DOUBLE PRECISION
+              - column:
+                  name: payment_method
+                  type: VARCHAR(255)

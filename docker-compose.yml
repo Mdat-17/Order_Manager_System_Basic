@@ -1,0 +1,26 @@
+services: #khai báo các dịch vụ Docker sẽ chạy
+  postgres: #tên service tự đặt
+  #cấu hình PostgreSQL
+    image: postgres:17-bookworm # chưa có image này sẽ tự tải về
+    container_name: order-manager-postres_dev # đặt tên container
+    restart: unless-stopped
+
+    #khai báo thông tin db
+    environment:
+      POSTGRES_DB: ${DB_NAME} #tên db 
+      POSTGRES_USER: ${DB_USER} 
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    #volume lưu dữ liệu
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+      #postgres_data: tên docker volume tự đặt
+      #/var/lib/postgresql/data: thư mục bên trong container Docker nơi PostgreSQL lưu dữ liệu
+
+volumes:
+  postgres_dev_data:
+    
+

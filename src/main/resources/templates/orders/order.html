@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout}">
+
+<head>
+    <th:block layout:fragment="styles">
+        <link rel="stylesheet" th:href="@{/css/orders.css}">
+    </th:block>
+</head>
+
+<body>
+
+<main layout:fragment="content" class="page-content">
+
+    <div class="dashboard">
+
+        <!-- Tiêu đề -->
+        <div class="dashboard-header">
+            <div>
+                <h1>Quản lý đơn hàng</h1>
+                <p>Theo dõi và quản lý các đơn hàng của bạn</p>
+            </div>
+
+            <a th:href="@{/orders/add}" class="btn-add">
+                <span>＋</span> Thêm đơn hàng
+            </a>
+        </div>
+
+        <!-- Bảng đơn hàng -->
+        <div class="table-card">
+
+            <div class="table-header">
+                <div>
+                    <h3>Danh sách đơn hàng</h3>
+                    <p>Thông tin chi tiết các đơn hàng hiện có</p>
+                </div>
+
+                <span class="table-badge"
+                      th:text="${orders != null ? #lists.size(orders) + ' đơn' : 'Order Management'}">
+                    Order Management
+                </span>
+            </div>
+
+            <div class="table-responsive" th:if="${!#lists.isEmpty(orders)}">
+                <table class="order-table">
+
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Sản phẩm</th>
+                            <th>Số tiền</th>
+                            <th>Thanh toán</th>
+                            <th class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="order : ${orders}">
+
+                            <td>
+                                <span class="order-id" th:text="'#' + ${order.id}">#1</span>
+                            </td>
+
+                            <td>
+                                <div class="customer-info">
+                                    <div class="customer-avatar"
+                                         th:text="${#strings.isEmpty(order.customerName) ? '?' : #strings.substring(order.customerName, 0, 1)}">
+                                        A
+                                    </div>
+                                    <span class="customer-name" th:text="${order.customerName}">Khách hàng</span>
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="product-name" th:text="${order.productName}">Sản phẩm</span>
+                            </td>
+
+                            <td>
+                                <span class="amount"
+                                      th:text="${#numbers.formatDecimal(order.amount, 0, 'COMMA', 0, 'POINT')} + ' ₫'">
+                                    0 ₫
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="payment-badge"
+                                      th:classappend="${order.paymentMethod == 'Cash' ? ' payment-cash' :
+                                                      order.paymentMethod == 'Card' ? ' payment-card' :
+                                                      order.paymentMethod == 'Bank' ? ' payment-bank' :
+                                                      ' payment-momo'}"
+                                      th:text="${order.paymentMethod}">
+                                    Cash
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="action-buttons">
+                                    <a th:href="@{/orders/detail/{id}(id=${order.id})}"
+                                       class="btn-action btn-view">Xem</a>
+
+                                    <a th:href="@{/orders/edit/{id}(id=${order.id})}"
+                                       class="btn-action btn-edit">Sửa</a>
+
+                                    <form th:action="@{/orders/delete/{id}(id=${order.id})}"
+                                          method="post"
+                                          onsubmit="return confirm('Bạn có chắc muốn xóa đơn hàng này?');">
+                                        <button type="submit" class="btn-action btn-delete">Xóa</button>
+                                    </form>
+                                </div>
+                            </td>
+
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="empty-message" th:if="${#lists.isEmpty(orders)}">
+                <div class="empty-icon">📦</div>
+                <h3>Chưa có đơn hàng nào</h3>
+                <p>Hãy tạo đơn hàng đầu tiên của bạn.</p>
+                <a th:href="@{/orders/add}" class="btn-add">+ Thêm đơn hàng</a>
+            </div>
+
+        </div>
+
+        <div class="dashboard-footer">
+            <span>Order Manager</span>
+            <span>Quản lý đơn hàng dễ dàng và hiệu quả</span>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

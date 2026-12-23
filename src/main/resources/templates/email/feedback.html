@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layouts/layout}">
+
+<body>
+    <main layout:fragment="content">
+        <h2>Feed back</h2>
+        <form th:action="@{/users/feedback}" method="post">
+            <div>
+                <label>Tên khách hàng</label>
+                <input type="text" name="name" required>
+            </div>
+
+            <div>
+                <label>Email</label>
+                <input type="text" name="email" required>
+            </div>
+
+            <div>
+                <label>Subject</label>
+                <input type="text" name="subject" required>
+            </div>
+
+             <div>
+                <label>Feed back</label>
+                <input type="text" name="feedback" required>
+            </div>
+
+            <button type="submit">Gửi</button>
+
+            <a th:href="@{/orders}">Quay lại</a>
+
+        </form>
+    </main>
+
+</body>
+
+</html>

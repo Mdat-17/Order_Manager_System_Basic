@@ -5,6 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import com.example.order_manager_system.entity.CustomerOrder;
 import com.example.order_manager_system.service.BankOrderService;
+import com.example.order_manager_system.service.EmailService;
 import com.example.order_manager_system.service.OrderService;
 // import com.example.order_manager_system.service.impl.CashPayment;
 // import com.example.order_manager_system.service.impl.OrderServiceImpl;
@@ -47,6 +48,14 @@ public class OrderManagerSystemApplication {
 
 		// OrderController orderController = new OrderController(orderService);
 		// orderController.getAllOrder();
+
+		// var emailService = context.getBean(EmailService.class);
+		// emailService.sendEmail(
+		// 	"mdat93972@gmail.com", 
+		// 	"Test gửi Email", 
+		// 	"Hello, Tôi đang test gửi email nè kkk !!!!!!");
+
+		// System.out.println("Email da gui!!!");
 
 
 

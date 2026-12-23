@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layouts/layout}">
+<head>
+    <th:block layout:fragment="styles">
+        <link rel="stylesheet" th:href="@{/css/order-detail.css}">
+    </th:block>
+</head>
+<body>
+
+    <div layout:fragment="content" class="detail-page">
+        <div class="detail-header">
+            <div>
+                <span class="detail-eyebrow">Order Detail</span>
+                <h2>Chi tiết đơn hàng</h2>
+            </div>
+
+            <a th:href="@{/orders}" class="btn-back">Quay lại</a>
+        </div>
+
+        <div class="detail-card">
+            <div class="detail-card__top">
+                <div class="customer-info">
+                    <div class="customer-avatar"
+                         th:text="${#strings.isEmpty(order.customerName) ? '?' : #strings.substring(order.customerName, 0, 1)}">
+                    </div>
+                    <div>
+                        <div class="detail-customer-name" th:text="${order.customerName}"></div>
+                        <div class="detail-id" th:text="'#' + ${order.id}"></div>
+                    </div>
+                </div>
+
+                <span class="payment-badge"
+                      th:classappend="${order.paymentMethod == 'Cash' ? ' payment-cash' :
+                                      order.paymentMethod == 'Card' ? ' payment-card' :
+                                      order.paymentMethod == 'Bank' ? ' payment-bank' :
+                                      ' payment-momo'}"
+                      th:text="${order.paymentMethod}">
+                </span>
+            </div>
+
+            <div class="detail-body">
+                <div class="detail-amount-box">
+                    <span>Tổng thanh toán</span>
+                    <strong class="detail-amount"
+                            th:text="${#numbers.formatDecimal(order.amount, 0, 'COMMA', 0, 'POINT')} + ' ₫'">
+                    </strong>
+                </div>
+
+                <div class="detail-meta">
+                    <div class="meta-row">
+                        <span>Sản phẩm</span>
+                        <strong th:text="${order.productName}"></strong>
+                    </div>
+                    <div class="meta-row">
+                        <span>Phương thức</span>
+                        <strong th:text="${order.paymentMethod}"></strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-actions">
+                <a th:href="@{/orders/edit/{id}(id=${order.id})}" class="btn-edit">
+                    Cập nhật
+                </a>
+
+                <form th:action="@{/orders/delete/{id}(id=${order.id})}" method="post">
+                    <button type="submit" class="btn-delete">Xóa</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
